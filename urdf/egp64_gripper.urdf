@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="egp64_gripper">
+  <link
+    name="egp64_base_link">
+    <inertial>
+      <origin
+        xyz="0.000206182999485577 -0.000202066767912191 0.0595699563594983"
+        rpy="0 0 0" />
+      <mass
+        value="0.281450863541628" />
+      <inertia
+        ixx="0.000232604485580497"
+        ixy="-6.08898862232026E-10"
+        ixz="-3.67724531676777E-08"
+        iyy="0.000286578126955893"
+        iyz="-4.91876158206867E-08"
+        izz="0.000128701796683028" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://schunk_gripper_description/meshes/egp64/schunk_64_flanch.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0.07"
+        rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.05 0.14" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="egp64_left_finger">
+    <inertial>
+      <origin
+        xyz="-0.000850424332116258 0.0213747395184969 0.00944892249249702"
+        rpy="0 0 0" />
+      <mass
+        value="0.0509575703023286" />
+      <inertia
+        ixx="2.61230651162069E-05"
+        ixy="-1.93144010919076E-07"
+        ixz="-2.38666870137716E-07"
+        iyy="8.39057890013679E-06"
+        iyz="-7.50497449720174E-07"
+        izz="2.65997549597769E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://schunk_gripper_description/meshes/egp64/egp64_left_finger.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0.035 0.015"
+        rpy="0 0 0" />
+      <geometry>
+        <box size="0.04 0.08 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="egp64_joint"
+    type="prismatic">
+    <origin
+      xyz="0.0070462 -0.00024198 0.14449"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="egp64_base_link" />
+    <child
+      link="egp64_left_finger" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.01"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="egp64_right_finger">
+    <inertial>
+      <origin
+        xyz="3.05862598393357E-05 0.0566055095079547 -0.00715706650816876"
+        rpy="0 0 0" />
+      <mass
+        value="0.384456109982298" />
+      <inertia
+        ixx="0.00144896127110257"
+        ixy="-6.70057985776889E-07"
+        ixz="4.55910104809511E-07"
+        iyy="0.000182948613891915"
+        iyz="-2.79332221077576E-07"
+        izz="0.00135953987741395" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://schunk_gripper_description/meshes/egp64/egp64_right_finger.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 -0.035 0.015"
+        rpy="0 0 0" />
+      <geometry>
+        <box size="0.04 0.08 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="egp64_joint_mimic"
+    type="prismatic">
+    <origin
+      xyz="-0.007 -0.00024356 0.14455"
+      rpy="-1.5708 0 1.5708" />
+    <parent
+      link="egp64_base_link" />
+    <child
+      link="egp64_right_finger" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.01"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="egp64_joint"
+      multiplier="1.0"
+      offset="0.0" />
+  </joint>
+</robot>

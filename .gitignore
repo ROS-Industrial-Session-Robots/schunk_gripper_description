@@ -1,0 +1,30 @@
+# ROS 2 / colcon
+/build/
+/install/
+/log/
+
+# CMake
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/compile_commands.json
+/CTestTestfile.cmake
+/Makefile
+/Testing/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and local tooling
+/.vscode/
+/.idea/
+/.agents/
+/.codex/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

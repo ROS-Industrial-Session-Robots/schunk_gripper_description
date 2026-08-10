@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<!-- Onshape https://cad.onshape.com/documents/d9a2f915b82498c9dd1cfe29/w/23d45ff376e0069ec41ced87/e/d1e0003d240fa9b9f3ecf143 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="egu_50_gripper_gen">
+  <xacro:macro name="egu-50" params="prefix:=''">
+    <!-- Link egu50_housing -->
+    <link name="egu50_housing">
+      <inertial>
+        <origin xyz="0.00162651 0.0461133 -0.0194765" rpy="0 0 0"/>
+        <mass value="2.1"/>
+        <inertia ixx="0.00362319" ixy="-2.7721e-08" ixz="6.41895e-07" iyy="0.00347391" iyz="9.16403e-07" izz="0.00196137"/>
+      </inertial>
+      <!-- Part egu50_housing -->
+      <collision>
+        <origin xyz="0.001626 0.0485737 -0.0192714" rpy="0 -0 -3.83e-10"/>
+        <geometry>
+          <box size="0.072 0.0825 0.122"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="0.001626 0.00732372 -0.0192714" rpy="0 -0 -3.83e-10"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_housing.stl"/>
+        </geometry>
+        <material name="egu50_housing_material">
+          <color rgba="0.737255 0.756863 0.8 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Link egu50_slider_2 -->
+    <link name="egu50_slider_2">
+      <inertial>
+        <origin xyz="1.3e-11 0.00565486 -0.035" rpy="0 0 0"/>
+        <mass value="0.07"/>
+        <inertia ixx="2.93107e-05" ixy="-0" ixz="-0" iyy="2.95076e-05" iyz="0" izz="1.97438e-06"/>
+      </inertial>
+      <!-- Part egu50_slider_2 -->
+      <collision>
+        <origin xyz="2e-05 0.0065 -0.034" rpy="0 -0 0"/>
+        <geometry>
+          <box size="0.015 0.013 0.072"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="-0.01258 -0.0701 -0.0605" rpy="0 -0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_slider_2.stl"/>
+        </geometry>
+        <material name="egu50_slider_2_material">
+          <color rgba="0.694118 0.752941 0.772549 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Joint from egu50_housing to egu50_slider_2 -->
+    <joint name="egu50_joint" type="prismatic">
+      <origin xyz="0.014206 0.0774237 0.0417286" rpy="0 -0 -3.83e-10"/>
+      <parent link="egu50_housing"/>
+      <child link="egu50_slider_2"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="10" velocity="10" lower="-0.02" upper="0"/>
+    </joint>
+    <!-- Link egu50_slider_1 -->
+    <link name="egu50_slider_1">
+      <inertial>
+        <origin xyz="-1.3e-11 -0.00565486 -0.035" rpy="0 0 0"/>
+        <mass value="0.07"/>
+        <inertia ixx="2.93107e-05" ixy="-0" ixz="0" iyy="2.95076e-05" iyz="-0" izz="1.97438e-06"/>
+      </inertial>
+      <!-- Part egu50_slider_1 -->
+      <collision>
+        <origin xyz="8e-05 -0.0065 -0.0355" rpy="3.14159 -0 0"/>
+        <geometry>
+          <box size="0.015 0.013 0.072"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="0.01258 0.0701 -0.0605" rpy="3.14159 -0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_slider_1.stl"/>
+        </geometry>
+        <material name="egu50_slider_1_material">
+          <color rgba="0.694118 0.752941 0.772549 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Joint from egu50_housing to egu50_slider_1 -->
+    <joint name="egu50_joint_mimic" type="prismatic">
+      <origin xyz="-0.010954 0.0774237 -0.0802714" rpy="3.14159 -0 -3.83e-10"/>
+      <parent link="egu50_housing"/>
+      <child link="egu50_slider_1"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="10" velocity="10" lower="-0.02" upper="0"/>
+      <mimic joint="egu50_joint" multiplier="1.0" offset="0.0" />
+    </joint>
+
+    <link name="${prefix}egu50_tcp"/>
+
+    <joint name="${prefix}egu50_tcp_joint" type="fixed">
+      <origin xyz="0.0016 0.0774 -0.0193" rpy="0 0 0"/>
+      <parent link="egu50_housing"/>
+      <child link="${prefix}egu50_tcp"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:egu-50 />
+</robot>

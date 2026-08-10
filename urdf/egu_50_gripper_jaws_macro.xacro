@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="egu_50_gripper_jaws_macro">
+  <xacro:macro name="egu-50-jaws" params="use_mimic:=true prefix:=''">
+    <link name="${prefix}base_link">
+      <inertial>
+        <origin xyz="8.9551e-07 0.038777 -0.00020445" rpy="0 0 0"/>
+        <mass value="0.66175"/>
+        <inertia ixx="0.0011419" ixy="1.3933e-10" ixz="1.8984e-07" iyy="0.0010948" iyz="3.0478e-07" izz="0.00061774"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_base_link.STL"/>
+        </geometry>
+        <material name="egu50_base_link_material">
+          <color rgba="0.75686 0.76863 0.75294 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_base_link.STL"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="${prefix}jaw_right">
+      <inertial>
+        <origin xyz="0.054804 0.0070814 0.0052642" rpy="0 0 0"/>
+        <mass value="0.028434"/>
+        <inertia ixx="4.5116e-06" ixy="-1.2077e-06" ixz="-9.0816e-07" iyy="9.7507e-06" iyz="-8.5995e-07" izz="9.2897e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_jaw_right.STL"/>
+        </geometry>
+        <material name="egu50_jaw_material">
+          <color rgba="0 0 0 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_jaw_right.STL"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <xacro:if value="${use_mimic}">
+      <joint name="${prefix}joint" type="prismatic">
+        <origin xyz="-0.01258 -0.0045 0.083" rpy="1.5708 0 1.5708"/>
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}jaw_right"/>
+        <axis xyz="-1 0 0"/>
+        <limit lower="0" upper="0.051" effort="10" velocity="0.1"/>
+      </joint>
+    </xacro:if>
+    <xacro:unless value="${use_mimic}">
+      <joint name="${prefix}joint" type="fixed">
+        <origin xyz="-0.01258 -0.0045 0.083" rpy="1.5708 0 1.5708"/>
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}jaw_right"/>
+      </joint>
+    </xacro:unless>
+
+    <link name="${prefix}jaw_left">
+      <inertial>
+        <origin xyz="-0.045804 0.0070814 0.019896" rpy="0 0 0"/>
+        <mass value="0.028434"/>
+        <inertia ixx="4.5116e-06" ixy="1.2077e-06" ixz="-9.0816e-07" iyy="9.7507e-06" iyz="8.5995e-07" izz="9.2897e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_jaw_left.STL"/>
+        </geometry>
+        <material name="egu50_jaw_material">
+          <color rgba="0 0 0 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/egu50/egu50_jaw_left.STL"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <xacro:if value="${use_mimic}">
+      <joint name="${prefix}joint_mimic" type="prismatic">
+        <origin xyz="-0.01258 -0.0045 0.083" rpy="1.5708 0 1.5708"/>
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}jaw_left"/>
+        <axis xyz="-1 0 0"/>
+        <limit lower="-0.051" upper="0" effort="10" velocity="0.1"/>
+        <mimic joint="${prefix}joint" multiplier="-1.0" offset="0.0"/>
+      </joint>
+    </xacro:if>
+    <xacro:unless value="${use_mimic}">
+      <joint name="${prefix}joint_mimic" type="fixed">
+        <origin xyz="-0.01258 -0.0045 0.083" rpy="1.5708 0 1.5708"/>
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}jaw_left"/>
+      </joint>
+    </xacro:unless>
+
+    <link name="${prefix}tcp"/>
+
+    <joint name="${prefix}tcp_joint" type="fixed">
+      <origin xyz="-0.01258 -0.0045 0.083" rpy="0 0 0"/>
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}tcp"/>
+    </joint>
+  </xacro:macro>
+</robot>

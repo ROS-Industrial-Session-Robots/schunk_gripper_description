@@ -1,0 +1,138 @@
+<?xml version="1.0" ?>
+<!-- Onshape https://cad.onshape.com/documents/d9a2f915b82498c9dd1cfe29/w/23d45ff376e0069ec41ced87/e/ed83dfed1bb2b361990c0723 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ezu_30_gripper_gen">
+  <xacro:macro name="ezu-30" params="prefix:=''">
+    <!-- Link ezu_gba_30_housing -->
+    <link name="ezu_gba_30_housing">
+      <inertial>
+        <origin xyz="-1.18158e-05 0.0505522 -0.000440594" rpy="0 0 0"/>
+        <mass value="1.1"/>
+        <inertia ixx="0.00218168" ixy="4.65105e-07" ixz="-3.99731e-07" iyy="0.002222" iyz="-1.33858e-07" izz="0.00165188"/>
+      </inertial>
+      <!-- Part ezu_gba_30_housing -->
+      <collision>
+        <origin xyz="0 0.048 -0.011" rpy="0 -0 0"/>
+        <geometry>
+          <box size="0.168 0.096 0.143"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 -0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/ezu30/ezu_gba_30_housing.stl"/>
+        </geometry>
+        <material name="ezu_gba_30_housing_material">
+          <color rgba="0.737255 0.756863 0.8 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Link ezu_gba_30_slider_1 -->
+    <link name="ezu_gba_30_slider_1">
+      <inertial>
+        <origin xyz="-3e-12 -0.00565335 -0.024" rpy="0 0 0"/>
+        <mass value="0.07"/>
+        <inertia ixx="1.4382e-05" ixy="0" ixz="2e-12" iyy="1.45864e-05" iyz="-0" izz="1.98503e-06"/>
+      </inertial>
+      <!-- Part ezu_gba_30_slider_1 -->
+      <collision>
+        <origin xyz="-0 -0.00645 -0.024" rpy="3.14159 -0 0"/>
+        <geometry>
+          <box size="0.015 0.0129 0.048"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="-0 0.0836 -0.0532" rpy="3.14159 -0 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/ezu30/ezu_gba_30_slider_1.stl"/>
+        </geometry>
+        <material name="ezu_gba_30_slider_1_material">
+          <color rgba="0.694118 0.752941 0.772549 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Joint from ezu_gba_30_housing to ezu_gba_30_slider_1 -->
+    <joint name="sliding_mate_1" type="prismatic">
+      <origin xyz="-0 0.0836 -0.084" rpy="3.14159 -0 0"/>
+      <parent link="ezu_gba_30_housing"/>
+      <child link="ezu_gba_30_slider_1"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="10" velocity="10" lower="-0.02" upper="0"/>
+    </joint>
+    <!-- Link ezu_gba_30_slider_3 -->
+    <link name="ezu_gba_30_slider_3">
+      <inertial>
+        <origin xyz="-3e-12 0.00565335 -0.024" rpy="0 0 0"/>
+        <mass value="0.07"/>
+        <inertia ixx="1.4382e-05" ixy="-0" ixz="-2e-12" iyy="1.45864e-05" iyz="-0" izz="1.98503e-06"/>
+      </inertial>
+      <!-- Part ezu_gba_30_slider_3 -->
+      <collision>
+        <origin xyz="-6.0291e-06 0.00645 -0.0239896" rpy="0 2.01892e-07 0"/>
+        <geometry>
+          <box size="0.015 0.0129 0.048"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="-0 -0.0836 -0.0532" rpy="0 1.0472 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/ezu30/ezu_gba_30_slider_3.stl"/>
+        </geometry>
+        <material name="ezu_gba_30_slider_3_material">
+          <color rgba="0.694118 0.752941 0.772549 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Joint from ezu_gba_30_housing to ezu_gba_30_slider_3 -->
+    <joint name="sliding_mate_2" type="prismatic">
+      <origin xyz="-0.0727461 0.0836 0.042" rpy="0 -1.0472 0"/>
+      <parent link="ezu_gba_30_housing"/>
+      <child link="ezu_gba_30_slider_3"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="10" velocity="10" lower="-0.02" upper="0"/>
+      <mimic joint="sliding_mate_1" multiplier="1.0" offset="0.0" />
+    </joint>
+    <!-- Link ezu_gba_30_slider_2 -->
+    <link name="ezu_gba_30_slider_2">
+      <inertial>
+        <origin xyz="-3e-12 0.00565335 -0.024" rpy="0 0 0"/>
+        <mass value="0.07"/>
+        <inertia ixx="1.4382e-05" ixy="-0" ixz="-2e-12" iyy="1.45864e-05" iyz="-0" izz="1.98503e-06"/>
+      </inertial>
+      <!-- Part ezu_gba_30_slider_2 -->
+      <collision>
+        <origin xyz="6.0291e-06 0.00645 -0.0239896" rpy="0 -2.01892e-07 0"/>
+        <geometry>
+          <box size="0.015 0.0129 0.048"/>
+        </geometry>
+      </collision>
+      <visual>
+        <origin xyz="0 -0.0836 -0.0532" rpy="0 -1.0472 0"/>
+        <geometry>
+          <mesh filename="package://schunk_gripper_description/meshes/ezu30/ezu_gba_30_slider_2.stl"/>
+        </geometry>
+        <material name="ezu_gba_30_slider_2_material">
+          <color rgba="0.694118 0.752941 0.772549 1"/>
+        </material>
+      </visual>
+    </link>
+    <!-- Joint from ezu_gba_30_housing to ezu_gba_30_slider_2 -->
+    <joint name="sliding_mate_3" type="prismatic">
+      <origin xyz="0.0727461 0.0836 0.042" rpy="0 1.0472 0"/>
+      <parent link="ezu_gba_30_housing"/>
+      <child link="ezu_gba_30_slider_2"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="10" velocity="10" lower="-0.02" upper="0"/>
+      <mimic joint="sliding_mate_1" multiplier="1.0" offset="0.0" />
+    </joint>
+
+    <link name="${prefix}ezu30_tcp"/>
+
+    <joint name="${prefix}ezu30_tcp_joint" type="fixed">
+      <origin xyz="0 0.0836 0" rpy="0 0 0"/>
+      <parent link="ezu_gba_30_housing"/>
+      <child link="${prefix}ezu30_tcp"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:ezu-30 />
+</robot>
