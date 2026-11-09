@@ -54,21 +54,6 @@ ros2 launch schunk_gripper_description display.launch.py gripper:=ezu30
 In RViz, use the left display panel to switch the robot model between visual and
 collision geometry. Use the joint slider window to open and close the gripper.
 
-## Preview in Gazebo
-
-The Gazebo launch uses the same `gripper` launch argument as the RViz preview.
-The default model is the standalone EGP64 description:
-
-```sh
-ros2 launch schunk_gripper_description gazebo.launch.py
-```
-
-For example, spawn the EGU-50 with gripper jaws with:
-
-```sh
-ros2 launch schunk_gripper_description gazebo.launch.py gripper:=egu50_jaws
-```
-
 ## Reuse as a Xacro macro
 
 `urdf/egp64_gripper_macro.xacro` provides a reusable macro for mounting
